@@ -1,0 +1,186 @@
+@font-face {font-family: 'minecraft'; src: url('../font/minecraft.ttf'); }
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'minecraft';
+}
+    body {
+        background: url(../Images/Background/bg11.png);
+    } 
+    .block-bg-form {
+        width: 30em;
+        margin-top: 5%;
+        display: flex; 
+        background-color:#808080;
+        border: 6px solid black;  
+        text-align: center;
+            align-items: center;
+            flex-direction:column;
+            flex-wrap:nowrap;
+            gap: 20px;
+    }
+    .form {
+        display:flex;
+        flex-direction: row;
+        justify-content:center;
+        color: white;
+        width: 100%;
+        margin-top:15%;
+    }
+    .text3 {
+        width: 100%;
+
+    }
+@media screen and (min-width: 1280px){
+    .form-group {
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+        width: 100%;
+        gap: 2%;
+        padding: 5%;
+        margin-top: -5%;
+    }
+    .form-group-0 {
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+        width: 100%;
+        gap: 2%;
+        padding: 5%;
+        margin-left: -15.5%;
+        margin-top: -5%;
+    }
+    .form-group-2 {
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        width: 100%;
+        gap: 2%;
+        padding: 5%;
+        margin-left: -15%;
+        margin-top: -10%;
+    }
+    .form-group-3 {
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+        margin-left: -10%;
+        width: 100%;
+        gap: 2%;
+        padding: 5%;
+        margin-top: -5%;
+    }
+    .form-group-4 {
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+        width: 100%;
+        gap: 2%;
+        padding: 5%;
+        margin-top: -10%;
+    }
+    .fan{
+        width: 1em;
+        height: 1em;
+    }
+    .block-form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .text-form {
+        margin-top: 10%;
+    }
+    .input-button {
+        padding: 1% 5%;
+    }
+    .input-button-form {
+        display: flex;
+        justify-content: center;
+        padding-top: 0.5%;
+        color: black;
+        text-decoration: none;
+        background-color: white;
+        height: 1.8em;
+        width: 65%;
+        text-align: center;
+
+        
+    }}
+@media screen and (max-width: 767px){
+    .block-form {
+        display: flex;
+        margin-top: 50%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .form-group {
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+        width: 100%;
+        gap: 2%;
+        padding: 5%;
+        margin-top: -5%;
+    }
+    .form-group-0 {
+        color: black;
+        display: none;
+    }
+    .form-group-2 {
+        color: black;
+        display: none;
+    }
+    .form-group-3 {
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+
+        width: 100%;
+        padding: 5%;
+    }
+    .block-bg-form {
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .form-group-4 {
+        color: black;
+        align-items: center;
+        margin-left: 5%;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+        width: 90%;
+        margin-top: 5%;
+        
+    }
+    .input-button {
+       width: 100%;
+    }
+    .input-button-form {
+        display: flex;
+        justify-content: center;
+        padding-top: 0.5%;
+        color: black;
+        text-decoration: none;
+        background-color: white;
+        width: 100%;
+        text-align: center;
+
+        
+    }
+    .text-form {
+        margin-top: 10%;
+    }
+}

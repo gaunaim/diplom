@@ -1,0 +1,122 @@
+@media screen and (min-width:1280px) {
+footer {
+    z-index: 10000;
+    background: url(../Images/Background/footer.png);
+    width: 100%;
+    height:177px ;
+}
+.footer-items {
+    
+    width: 95%;
+    margin: auto;
+    padding-bottom: 2.105rem;
+    display: flex;
+    justify-content: space-between;
+    height: 4.210rem;
+    color: white;
+}
+.footer-corp {
+    margin-top: 4%;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.footer-info {
+    margin-top: 4%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+footer .footer-header {
+    font-family: 'minecraft';
+    
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.947rem;
+    line-height: 1.157rem;
+}
+footer .text-footer {
+    font-family: 'minecraft';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.736rem;
+    line-height: 0.894rem;
+}
+.footer-politics .link {
+    color: gray;
+    text-decoration: none;
+}
+footer .payment-processing {
+    text-align: right;
+    line-height: 160%;
+}
+.footer-politics {
+    display: flex;
+    gap: 2.105rem;
+}
+}
+@media screen and (max-width:767px) {
+    footer {
+    background: url(../Images/Background/footer.png);
+    
+    width: 100%;
+    height:220px;
+}
+.footer-items {
+    width: 95%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    height: 4.210rem;
+    color: white;
+}
+.footer-corp {
+    margin-top: 10%;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.footer-info {
+    width: 75%;
+    margin-top: 10%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+footer .footer-header {
+    font-family:  'Minecraft Rus';
+    
+    font-style: normal;
+    font-weight: 100%;
+    font-size: 0.947rem;
+    line-height: 1.157rem;
+}
+footer .text-footer {
+    font-family:  'Minecraft Rus';
+    font-style: normal;
+    width: 100%;
+    font-weight: 500;
+    font-size: 0.736rem;
+    line-height: 0.894rem;
+}
+.footer-politics .link {
+    color: gray;
+    text-decoration: none;
+}
+footer .payment-processing {
+    text-align: right;
+    line-height: 160%;
+}
+.footer-politics {
+    display: flex;
+    margin-left: -33%;
+    align-items: center;
+    margin-top: -1%;
+    flex-direction: column;
+    gap: 2.105rem;
+}
+}

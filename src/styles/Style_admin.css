@@ -1,0 +1,631 @@
+.gameTagRow {
+  width: 5px;
+  overflow: scroll;
+  
+}
+.gameTagRow::-webkit-scrollbar {
+  display: none;
+}
+.admin-page {
+  display: flex;
+  min-height: 100vh;
+  background: #0f0f1a 2px;
+
+  color: white;
+  padding-top: 60px;
+}
+.admin-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4CAF50;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  z-index: 9999;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.admin-sidebar {
+  width: 12%;
+  background: #1a1a2e;
+  padding: 20px;
+  margin-top: 1%;
+  top: 80px;
+  left: 0;
+  bottom: 0;
+  border-right: 2px solid #333;
+}
+
+.admin-sidebar nav button {
+  width: 100%;
+  font-size: 13px;
+  align-items: center;
+}
+
+.admin-sidebar nav button {
+  display: block;
+  width: 100%;
+  padding: 10px 15px;
+  margin: 3px 0;
+  background: transparent;
+  border: none;
+  color: #ccc;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.admin-sidebar nav button.active,
+.admin-sidebar nav button:hover {
+  background: #4CAF50;
+  color: white;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.admin-card {
+  background: #1a1a2e;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.admin-header button,
+.admin-form button[type="submit"],
+.modal-content button[type="submit"] {
+  padding: 10px 20px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.admin-filter {
+  width: 100%;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #1a1a2e;
+  color: white;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.admin-filter::placeholder {
+  color: #888;
+}
+
+.admin-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.admin-filters .admin-filter {
+  margin-bottom: 0;
+}
+
+.admin-filters select.admin-filter {
+  width: auto;
+  min-width: 180px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: #1a1a2e;
+  border-radius: 10px;
+}
+
+.admin-form input,
+.admin-form select {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #444;
+  background: #222;
+  color: white;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-list-row {
+  display: flex;
+  gap: 10px;
+  padding: 10px 15px;
+  border-bottom: 1px solid #333;
+  align-items: center;
+}
+
+.admin-list-row > div {
+  flex: 1;
+}
+
+.admin-list-head {
+  background: #333;
+  font-weight: bold;
+  border-radius: 8px 8px 0 0;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-edit {
+  background: rgba(52, 152, 219, 0.3);
+  color: #3498db;
+}
+
+.btn-delete {
+  background: rgba(231, 76, 60, 0.3);
+  color: #e74c3c;
+}
+
+.admin-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 100vh;
+  overflow: scroll;
+}
+.admin-orders::-webkit-scrollbar {
+  display: none;
+}
+.order-row {
+  background: #1a1a2e;
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid #333;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.order-total {
+  color: #f1c40f;
+  font-weight: bold;
+}
+
+.order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.order-item-tag {
+  background: #333;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.modal-content {
+  background: #1a1a2e;
+  padding: 25px;
+  border-radius: 12px;
+  min-width: 400px;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.modal-content input,
+.modal-content select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #222;
+  color: white;
+}
+
+.btn-close {
+  width: 20%;
+  padding: 8px 20px;
+  background: #666;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.text-success {
+  color: #4CAF50;
+}
+
+.text-danger {
+  color: #e74c3c;
+}
+
+/* ========== СТИЛИ ДЛЯ НАБОРОВ (КИТОВ) ========== */
+
+.items-list-container {
+  background: #0f0f1a;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #444;
+}
+
+.items-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #444;
+}
+
+.items-list-header h4 {
+  margin: 0;
+  color: #4CAF50;
+  font-size: 14px;
+}
+
+.add-item-button {
+  padding: 6px 12px;
+  background: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-item-button:hover {
+  background: #1976D2;
+}
+
+.remove-item-button {
+  padding: 4px 8px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.remove-item-button:hover {
+  background: #c0392b;
+}
+
+.item-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+  background: #1a1a2e;
+  padding: 10px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.item-row input,
+.item-row select {
+  flex: 1;
+  min-width: 100px;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #444;
+  background: #222;
+  color: white;
+  font-size: 13px;
+}
+
+.item-row input[type="number"] {
+  width: 80px;
+  flex: none;
+}
+
+.item-badge {
+  display: inline-block;
+  background: #4CAF50;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+.items-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.item-preview-tag {
+  background: #333;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+/* ========== МОБИЛЬНАЯ ВЕРСИЯ ========== */
+
+@media screen and (max-width: 900px) {
+  .admin-sidebar {
+    width: 200px;
+  }
+  
+  .admin-content {
+    margin-left: 200px;
+    padding: 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .admin-page {
+    flex-direction: column;
+    padding-top: 0;
+  }
+  
+  .admin-sidebar {
+    position: relative;
+    width: 100%;
+    margin-top: 12%;
+    top: 0;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    border-right: none;
+    border-bottom: 2px solid #333;
+    padding: 15px;
+  }
+  
+  .admin-sidebar h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 18px;
+    display: block;
+  }
+  
+  .admin-sidebar nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .admin-sidebar nav button {
+    width: auto;
+    min-width: 90px;
+    max-width: none;
+    padding: 10px 12px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    text-align: center;
+  }
+  
+  .admin-sidebar nav button span {
+    display: inline;
+  }
+  
+  .admin-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+  
+  .admin-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  
+  .admin-header button {
+    width: 100%;
+  }
+  
+  .admin-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .admin-list-head {
+    display: none;
+  }
+  
+  .admin-list-row {
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #1a1a2e;
+    margin-bottom: 8px;
+    border-bottom: none;
+    flex-wrap: wrap;
+  }
+  
+  .admin-actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  
+  .modal-content {
+    min-width: 90%;
+    max-width: 90%;
+    margin: 20px;
+    padding: 20px;
+  }
+  
+  .btn-close {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .admin-sidebar {
+    padding: 10px;
+  }
+  
+  .admin-sidebar h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  
+  .admin-sidebar nav button {
+    min-width: 65px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  
+  .admin-sidebar nav button span {
+    display: none;
+  }
+  
+  .admin-content {
+    padding: 12px;
+  }
+  
+  h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .admin-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .admin-list-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .admin-list-row > div {
+    width: 100%;
+    display: flex;
+    
+    padding: 6px 0;
+    border-bottom: 1px dashed #444;
+  }
+  
+  .admin-list-row > div:last-child {
+    border-bottom: none;
+  }
+  
+  .admin-list-row > div::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #4CAF50;
+    margin-right: 10px;
+  }
+  
+  .admin-actions {
+    justify-content: flex-start;
+    margin-top: 10px;
+    gap: 12px;
+  }
+  
+  .order-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .order-header span {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .order-header span::before {
+    font-weight: bold;
+    color: #4CAF50;
+    margin-right: 10px;
+  }
+  
+  .order-header span:nth-child(1)::before {
+    content: "№ заказа:";
+  }
+  
+  .order-header span:nth-child(2)::before {
+    content: "Сумма:";
+  }
+  
+  .order-header span:nth-child(3)::before {
+    content: "Дата:";
+  }
+  
+  .order-header span:nth-child(4)::before {
+    content: "Статус:";
+  }
+  
+  .item-row {
+    flex-direction: column;
+  }
+  
+  .item-row input,
+  .item-row select {
+    width: 100%;
+  }
+  
+  .item-row input[type="number"] {
+    width: 100%;
+  }
+}

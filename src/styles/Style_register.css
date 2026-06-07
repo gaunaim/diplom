@@ -1,0 +1,130 @@
+@font-face {font-family: 'minecraft'; src: url('../font/minecraft.ttf'); }
+* {
+    font-family: 'minecraft';
+}
+body {
+    background: url(../Images/Background/bg11.png);
+}
+@media screen and (min-width: 1280px){
+
+.block-form {
+    padding: 10%;
+    color: black;
+}
+.block-form h2 {
+    color: white;
+}
+.form-group-0 {
+    margin-left: -24%;
+}
+
+.block-bg-form {
+    background-color: #808080;
+    border: black solid 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 0;
+}
+.form {
+    margin-top:10%;
+    display:flex;
+    flex-direction:column;
+    flex-wrap:nowrap;
+    justify-content:center;
+    align-items:center;
+    color: white;
+}
+.includion {
+    display: flex;
+    margin-top: 5%;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 3%;
+}
+.form-group-2 {
+    margin-left: -10%;
+}
+.form-group {
+    width:100%;
+    padding-top: 5%;
+    gap: 10px;
+    display: flex;
+    justify-content: right;
+    text-align: center;
+    align-items: flex-end;
+}
+.form-group input {
+    width: 15em;
+}
+.center {
+    margin-top:5%;
+}
+}
+@media screen and (max-width: 767px){
+.block-form {
+    width: 100%;
+    color: black;
+    height: 40em;
+    font-size: 1em;
+    margin-top: 0;
+}
+.block-form form {
+    width: 100%;
+}
+
+.block-bg-form {
+    background-color: #808080;
+    border: black solid 6px;
+    display: flex;
+    width: 100%;
+    height: 40em;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 0;
+}
+.form {
+    margin-top:20%;
+    display:flex;
+    flex-direction:column;
+    flex-wrap:nowrap;
+    justify-content:center;
+    align-items:center;
+    color: white;
+}
+.includion {
+    display: flex;
+    margin-top: 5%;
+    justify-content: center;
+    align-items: center;
+    margin-left: 10%;
+    margin-bottom: 3%;
+    width: 80%;
+}
+.form-group-2 {
+    margin-top: 10%;
+    margin-left: 1%;
+    display: flex;
+    
+}
+.form-group {
+    text-align: right;
+    width:100%;
+    padding: 5%;
+    padding-right: 10%;
+    gap: 10px;
+    display: flex;
+    justify-content: right;
+    align-items: baseline;
+}
+.form-group input {
+    width: 12em;
+    padding-left: 5%;
+    height: 2.5em;
+    border: none;
+    border-radius: 5px;
+}
+.center {
+    margin-top:5%;
+}
+}

@@ -1,0 +1,94 @@
+
+@media screen and (min-width: 1280px){
+    
+ .LogoBlock {
+    display: flex;
+    height: 60em;
+    justify-content: center;
+    width: 100%;
+    z-index: -1;
+    background: url(/Images/Background/slide1.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1.5s ease-in-out !important;
+}
+    
+    .LogoBlock img {
+        font-family: 'Cascadia'; src: url(../../public/font/cascadia-code-regular.woff);
+        margin-top: 40%;
+        z-index: 0;
+        width: 100%;
+        height: 40em;
+    }
+    
+    /* Остальные стили остаются без изменений */
+    .video-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 55em;
+        overflow: hidden;
+    }
+    
+    .logo-items {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+    
+    .text2 {
+        margin-top: -40%;
+        font-size: 4em;
+        color: white;
+    }
+}
+
+@media screen and (max-width: 767px){
+    .LogoBlock {
+        display: flex;
+        background-size: cover;
+        background-position: center;
+        height: 60em;
+        justify-content: center;
+        background: url(../Images/Background/slide1.png) no-repeat center center;
+        transition: background-image 1.5s ease-in-out !important;
+        font-size: 0.9em;
+    }
+    
+    .LogoBlock img {
+        margin-top: 40%;
+        z-index: 0;
+        height: 40em;
+    }
+    
+    /* Остальные стили остаются без изменений */
+    .video-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 55em;
+        overflow: hidden;
+    }
+    
+    .logo-items {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+    
+    .text2 {
+        margin-top: -75%;
+        font-size: 1.9em;
+        color: white;
+    }
+}
+@media screen and (max-width: 425px) {
+    .text2 {
+        margin-top: -60%;
+        font-size: 1.9em;
+        color: white;
+    }
+}

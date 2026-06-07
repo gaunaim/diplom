@@ -1,0 +1,289 @@
+h2, h1 {
+    font-size: 1em;
+}
+
+.pageinbutton2 {
+    width: 15%;
+    text-decoration: none;
+    margin-top: -1%;
+    padding: 0.5%;
+    text-align: center;
+    background-color: #13926A;
+    color: white;
+    border: solid #005603 1px;
+    border-radius: 5px;
+}
+
+.news-page {
+    z-index: -1;
+    width: 100%;
+    min-height: 100vh; /* Изменено с fixed height */
+    background: url(/Images/Background/bg12.png) no-repeat;
+    background-size: cover;
+    background-attachment: fixed; /* Фон фиксирован */
+}
+
+.newBlock {
+    display: flex;
+    gap: 20px;
+    width: 65%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 20px 0; /* Добавлен отступ сверху и снизу */
+}
+
+.newsServer {
+    margin-top: 10%;
+    width: 80%;
+    color: white;
+}
+
+.news-card {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.13);
+    border: solid 2px black;
+    border-radius: 15px;
+    min-height: 25em; /* Изменено с fixed height */
+    height: auto; /* Автоматическая высота */
+    padding: 2%;
+    margin: 0 0 5%;
+    word-wrap: break-word; /* Перенос длинных слов */
+    overflow: hidden; /* Скрываем переполнение */
+}
+
+.news-card h2 {
+    margin-top: 10px;
+    font-size: 1.2em;
+}
+
+.news-content {
+    overflow: hidden;
+    word-wrap: break-word;
+    max-height: 10em; /* Ограничиваем высоту контента */
+    overflow-y: auto; /* Скролл для длинного контента */
+}
+
+.news-date {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Перенос на мобилках */
+    gap: 10px;
+}
+
+.creations-block {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10%;
+    height: 10em;
+    width: 30%;
+    color: white;
+}
+
+.creations {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px; /* Добавлен отступ между видео */
+}
+
+.videoCreators {
+    width: 19em;
+    height: 19em;
+
+    border-radius: 15px;
+    border: solid black 2px;
+}
+
+.imgNews {
+    width: 100%;
+    height: 15em; /* Уменьшена высота */
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.news-list {
+    width: 100%;
+    max-height: 60em;
+    overflow-y: auto;
+    padding-right: 5px; /* Место для скролла */
+}
+
+.news-list::-webkit-scrollbar {
+    display: none;
+}
+
+.news-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.news-list::-webkit-scrollbar-thumb {
+    background: #13926A;
+    border-radius: 3px;
+}
+
+.buttonPages {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap; /* Перенос кнопок на мобилках */
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 20px;
+    position: sticky;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7); /* Затемнённый фон */
+    border-radius: 10px;
+    border: solid black 2px;
+    backdrop-filter: blur(5px); /* Размытие фона */
+    flex-wrap: wrap; /* Перенос на мобилках */
+}
+
+.pagination-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border: 2px solid #4CAF50;
+    background: transparent;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #4CAF50;
+}
+
+.pagination-btn.active {
+    background: #4CAF50;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Адаптив для планшетов */
+@media screen and (max-width: 1024px) {
+    .newBlock {
+        width: 85%;
+    }
+    
+    .pageinbutton2 {
+        width: 25%;
+    }
+}
+
+/* Адаптив для мобильных */
+@media screen and (max-width: 768px) {
+    .news-page {
+        min-height: 130em;
+    }
+    .news-card {
+        min-height: 22em;
+
+    }
+    
+    .news-card h2 {
+        font-size: 1em;
+    }
+    
+    .pageinbutton2 {
+        width: 40%;
+        font-size: 12px;
+    }
+    
+    .videoCreators {
+        width: 100%;
+        height: 18em;
+    }
+    
+    .newBlock {
+        flex-direction: column;
+        width: 90%;
+        gap: 10px;
+    }
+    
+    .newsServer {
+        width: 100%;
+        margin-top: 17%;
+    }
+    
+    .creations-block {
+        width: 100%;
+        margin-top: 5%;
+        margin-bottom: 20px;
+    }
+    
+    .creations {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .creation-card {
+        width: calc(50% - 15px);
+    }
+    
+    .videoCreators {
+        width: 100%;
+    }
+    
+    .imgNews {
+        height: 10em;
+    }
+    
+    .pagination {
+        justify-content: center;
+        gap: 5px;
+    }
+    
+    .pagination-btn {
+        min-width: 35px;
+        height: 35px;
+        font-size: 12px;
+    }
+    
+    .buttonPages {
+        gap: 3px;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media screen and (max-width: 480px) {
+    .creation-card {
+        width: 100%;
+    }
+    
+    .pageinbutton2 {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .news-date {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+    }
+    .news-date a {
+        width: 30%;
+    }
+    .pagination {
+        flex-direction:row;
+        justify-content: space-around;
+    }
+    
+    .news-content {
+        max-height: 8em;
+        font-size: 12px;
+    }
+}
