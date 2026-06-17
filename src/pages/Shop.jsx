@@ -14,36 +14,40 @@ export default function Shop() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  // Ручное определение состава наборов (временное решение)
-  const getKitComposition = (itemName) => {
-    if (itemName === 'Привилегия MVP') {
-      return [
-        { name: "MVP", quantity: 1, category: "privilege", price: 599, game_tag: "mvp" },
-        { name: "Верстак везде (/workbench)", quantity: 1, category: "items", price: 0, game_tag: "cmd_workbench" },
-        { name: "Сундук Эндера везде (/enderchest)", quantity: 1, category: "items", price: 0, game_tag: "cmd_enderchest" },
-        { name: "Любой отображаемый ник (/nick)", quantity: 1, category: "items", price: 0, game_tag: "cmd_nick" },
-        { name: "Приоритетная очередь", quantity: 1, category: "privilege", price: 0, game_tag: "emonia.priority" }
-      ];
+  // Функция для проверки, содержит ли набор привилегию
+  const kitContainsPrivilege = (composition) => {
+    if (!composition || !Array.isArray(composition)) return false;
+    return composition.some(item => item.category === 'privilege');
+  };
+
+  // Функция для получения состава набора из БД
+  const getKitCompositionFromDB = (item) => {
+    // Сначала проверяем kit_items (если есть)
+    if (item.kit_items) {
+      try {
+        const parsed = typeof item.kit_items === 'string' 
+          ? JSON.parse(item.kit_items) 
+          : item.kit_items;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error('Ошибка парсинга kit_items:', e);
+      }
     }
-    if (itemName === 'Привилегия Legend') {
-      return [
-        { name: "Legend", quantity: 1, category: "privilege", price: 999, game_tag: "legend" },
-        { name: "Верстак везде (/workbench)", quantity: 1, category: "items", price: 0, game_tag: "cmd_workbench" },
-        { name: "Сундук Эндера везде (/enderchest)", quantity: 1, category: "items", price: 0, game_tag: "cmd_enderchest" },
-        { name: "Любой отображаемый ник (/nick)", quantity: 1, category: "items", price: 0, game_tag: "cmd_nick" },
-        { name: "Починка (/repair)", quantity: 1, category: "items", price: 0, game_tag: "cmd_nick" },
-        { name: "Надеть любой блок на голову (/hat)", quantity: 1, category: "items", price: 0, game_tag: "cmd_nick" },
-        { name: "Приоритетная очередь", quantity: 1, category: "privilege", price: 0, game_tag: "emonia.priority" }
-      ];
+    
+    // Если нет kit_items, проверяем game_tag (там может быть JSON)
+    if (item.game_tag && item.game_tag.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(item.game_tag);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error('Ошибка парсинга game_tag:', e);
+      }
     }
-    if (itemName === 'Привилегия VIP') {
-      return [
-        { name: "VIP", quantity: 1, category: "privilege", price: 299, game_tag: "vip" },
-        { name: "Верстак везде (/workbench)", quantity: 1, category: "items", price: 0, game_tag: "cmd_workbench" },
-        { name: "Любой отображаемый ник (/nick)", quantity: 1, category: "items", price: 0, game_tag: "cmd_nick" },
-      ];
-    }
-    // Добавьте другие наборы сюда если нужно
+    
     return [];
   };
 
@@ -55,21 +59,7 @@ export default function Shop() {
         console.log('Данные с сервера:', data);
         const parsedData = data.map(item => {
           if (item.category === 'kit') {
-            // Сначала пробуем взять kit_items из БД
-            let composition = [];
-            if (item.kit_items) {
-              try {
-                composition = typeof item.kit_items === 'string' 
-                  ? JSON.parse(item.kit_items) 
-                  : item.kit_items;
-              } catch (e) {
-                console.error('Ошибка парсинга:', e);
-              }
-            }
-            // Если в БД нет состава, берем из ручного определения
-            if (composition.length === 0) {
-              composition = getKitComposition(item.name);
-            }
+            const composition = getKitCompositionFromDB(item);
             return { ...item, composition };
           }
           return item;
@@ -104,17 +94,7 @@ export default function Shop() {
       .then(data => {
         const parsedData = data.map(item => {
           if (item.category === 'kit') {
-            let composition = [];
-            if (item.kit_items) {
-              try {
-                composition = typeof item.kit_items === 'string' 
-                  ? JSON.parse(item.kit_items) 
-                  : item.kit_items;
-              } catch (e) {}
-            }
-            if (composition.length === 0) {
-              composition = getKitComposition(item.name);
-            }
+            const composition = getKitCompositionFromDB(item);
             return { ...item, composition };
           }
           return item;
@@ -135,10 +115,12 @@ export default function Shop() {
   const canPurchase = (item) => {
     if (!user) return true;
 
+    // Косметика - только 1 раз навсегда
     if (item.category === 'cosmetic') {
       return !purchaseCooldowns[`cosmetic_${item.id}`];
     }
 
+    // Привилегии - 30-дневный кулдаун
     if (item.category === 'privilege') {
       const lastPurchase = purchaseCooldowns[`privilege_${item.id}`];
       if (!lastPurchase) return true;
@@ -146,8 +128,31 @@ export default function Shop() {
       return daysSincePurchase >= 30;
     }
 
-    if (item.category === 'items' || item.category === 'kit') {
-      return !purchaseCooldowns[`${item.category}_${item.id}`];
+    // Предметы (бустеры) - можно покупать сколько угодно раз
+    if (item.category === 'items') {
+      return true;
+    }
+
+    // Наборы
+    if (item.category === 'kit') {
+      if (item.composition) {
+        const hasPrivilege = kitContainsPrivilege(item.composition);
+        if (hasPrivilege) {
+          // Если в наборе есть привилегия - проверяем кулдаун
+          const privilegeName = item.composition.find(i => i.category === 'privilege')?.name;
+          if (privilegeName) {
+            for (const [key, value] of Object.entries(purchaseCooldowns)) {
+              if (key.includes(privilegeName)) {
+                const daysSincePurchase = (Date.now() - new Date(value).getTime()) / (1000 * 60 * 60 * 24);
+                return daysSincePurchase >= 30;
+              }
+            }
+          }
+          return true;
+        }
+      }
+      // Если в наборе нет привилегии - можно покупать сколько угодно
+      return true;
     }
 
     return true;
@@ -157,11 +162,13 @@ export default function Shop() {
   const getBlockReason = (item) => {
     if (!user) return 'Войдите в аккаунт';
 
+    // Косметика
     if (item.category === 'cosmetic') {
-      if (purchaseCooldowns[`cosmetic_${item.id}`]) return '✨ Эта косметика уже куплена';
+      if (purchaseCooldowns[`cosmetic_${item.id}`]) return '✨ Эта косметика уже куплена навсегда';
       return null;
     }
 
+    // Привилегии
     if (item.category === 'privilege') {
       const lastPurchase = purchaseCooldowns[`privilege_${item.id}`];
       if (lastPurchase) {
@@ -172,8 +179,26 @@ export default function Shop() {
       return null;
     }
 
-    if (item.category === 'items' || item.category === 'kit') {
-      if (purchaseCooldowns[`${item.category}_${item.id}`]) return '✅ Этот товар уже куплен';
+    // Предметы - нет ограничений
+    if (item.category === 'items') return null;
+    
+    // Наборы
+    if (item.category === 'kit') {
+      if (item.composition) {
+        const hasPrivilege = kitContainsPrivilege(item.composition);
+        if (hasPrivilege) {
+          const privilegeName = item.composition.find(i => i.category === 'privilege')?.name;
+          if (privilegeName) {
+            for (const [key, value] of Object.entries(purchaseCooldowns)) {
+              if (key.includes(privilegeName)) {
+                const daysSincePurchase = (Date.now() - new Date(value).getTime()) / (1000 * 60 * 60 * 24);
+                const daysLeft = Math.ceil(30 - daysSincePurchase);
+                if (daysLeft > 0) return `⏰ В наборе есть привилегия, купить можно через ${daysLeft} дн.`;
+              }
+            }
+          }
+        }
+      }
       return null;
     }
 
@@ -189,6 +214,43 @@ export default function Shop() {
       return;
     }
 
+    // Проверка для наборов с привилегиями
+    if (itemCategory === 'kit') {
+      const kitItem = items.find(item => item.id === itemId);
+      if (kitItem && kitItem.composition) {
+        const hasPrivilege = kitContainsPrivilege(kitItem.composition);
+        if (hasPrivilege) {
+          // Проверяем через сервер, есть ли уже активная привилегия
+          try {
+            const checkRes = await fetch('/api/check-privilege.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ 
+                kit_id: itemId,
+                kit_name: itemName 
+              }),
+              credentials: 'include'
+            });
+            const checkData = await checkRes.json();
+            
+            if (!checkData.success) {
+              setNotification({ 
+                name: itemName, 
+                price: itemPrice, 
+                text: checkData.error || 'Недоступно',
+                icon: '❌'
+              });
+              setTimeout(() => setNotification(null), 3000);
+              return;
+            }
+          } catch (error) {
+            console.error('Error checking privilege:', error);
+          }
+        }
+      }
+    }
+
+    // Создаем фейковый объект для проверки
     const fakeItem = { id: itemId, category: itemCategory };
     if (!canPurchase(fakeItem)) {
       const reason = getBlockReason(fakeItem);
@@ -318,14 +380,12 @@ export default function Shop() {
                   )}
                   <div className="kit-badge">
                     <span className="kit-icon">📦 Набор</span>
-                    
                   </div>
                   <div className="item-card-image">
                     <p><span>${item.salary}</span></p>
                   </div>
                   <div className="item-card-info">
                     <h3>{item.name}</h3>
-                    
                   </div>
                 </div>
               ) : (
@@ -363,10 +423,8 @@ export default function Shop() {
       {showModal && selectedSet && (
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            
             <div className="modal-header">
               <h2>{selectedSet.name}</h2>
-              
               <button className="modal-close" onClick={() => setShowModal(false)}>×</button>
             </div>
             
@@ -384,7 +442,8 @@ export default function Shop() {
                           </span>
                           <span className="set-item-category">
                             {item.category === 'privilege' ? '👑 Привилегия' : 
-                             item.category === 'cosmetic' ? '✨ Украшение' : '📦 Другое'}
+                             item.category === 'cosmetic' ? '✨ Украшение' : 
+                             item.category === 'items' ? '📦 Предмет' : '📦 Другое'}
                           </span>
                         </div>
                         {item.price > 0 && (
@@ -394,7 +453,12 @@ export default function Shop() {
                     </li>
                   ))
                 ) : (
-                  <li className="no-items">Нет информации о составе набора</li>
+                  <li className="no-items">
+                    <p>Состав набора не найден в базе данных</p>
+                    <p style={{fontSize: '12px', color: '#666'}}>
+                      Проверьте поле game_tag или kit_items в таблице items
+                    </p>
+                  </li>
                 )}
               </ul>
             </div>

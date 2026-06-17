@@ -3,6 +3,20 @@ session_start();
 include __DIR__ . '/../DataBase/db-connect.php';
 header('Content-Type: application/json; charset=utf-8');
 
+// Функция для проверки, содержит ли набор привилегию
+function kitContainsPrivilege($kitItems) {
+    if (empty($kitItems)) return false;
+    $items = is_string($kitItems) ? json_decode($kitItems, true) : $kitItems;
+    if (!is_array($items)) return false;
+    
+    foreach ($items as $item) {
+        if (isset($item['category']) && $item['category'] === 'privilege') {
+            return true;
+        }
+    }
+    return false;
+}
+
 if (empty($_SESSION['id'])) {
     echo json_encode(['success' => false, 'error' => 'Не авторизован']);
     exit;
@@ -56,7 +70,7 @@ if ($item['category'] === 'privilege') {
     }
 }
 
-// 2. Для КОСМЕТИКИ - проверяем, не покупалась ли уже (только 1 раз)
+// 2. Для КОСМЕТИКИ - проверяем, не покупалась ли уже (только 1 раз навсегда)
 if ($item['category'] === 'cosmetic') {
     $query = "SELECT id FROM purchase_history 
               WHERE user_id = ? 
@@ -77,29 +91,48 @@ if ($item['category'] === 'cosmetic') {
     }
 }
 
-// 3. Для ПРЕДМЕТОВ и НАБОРОВ - проверяем, не покупались ли уже (только 1 раз)
-if ($item['category'] === 'items' || $item['category'] === 'kit') {
-    // Для наборов проверяем по id и категории
-    $searchField = ($item['category'] === 'kit') ? 'id' : 'name';
-    $searchValue = ($item['category'] === 'kit') ? $itemId : $item['name'];
-    
-    $query = "SELECT id FROM purchase_history 
-              WHERE user_id = ? 
-              AND items LIKE CONCAT('%\"{$searchField}\":', ?, '%')
-              AND items LIKE CONCAT('%\"category\":\"', ?, '\"%')
-              AND delivered = 1";
-    $stmt = mysqli_prepare($link, $query);
-    mysqli_stmt_bind_param($stmt, "iis", $userId, $searchValue, $item['category']);
-    mysqli_stmt_execute($stmt);
-    $alreadyPurchased = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-    
-    if ($alreadyPurchased) {
-        echo json_encode([
-            'success' => false, 
-            'error' => "Товар «{$item['name']}» уже был куплен! Повторная покупка недоступна."
-        ]);
-        exit;
+// 3. Для ПРЕДМЕТОВ (бустеры) - без проверок, можно покупать сколько угодно раз
+// Нет ограничений!
+
+// 4. Для НАБОРОВ (kit)
+if ($item['category'] === 'kit') {
+    $kitItems = [];
+    if (!empty($item['kit_items'])) {
+        $kitItems = is_string($item['kit_items']) ? json_decode($item['kit_items'], true) : $item['kit_items'];
     }
+    
+    $hasPrivilege = kitContainsPrivilege($kitItems);
+    
+    if ($hasPrivilege) {
+        // Если в наборе есть привилегия - проверяем 30-дневный кулдаун
+        $query = "SELECT * FROM purchase_history 
+                  WHERE user_id = ? 
+                  AND items LIKE CONCAT('%\"name\":\"', ?, '\"%') 
+                  AND items LIKE CONCAT('%\"category\":\"privilege\"%')
+                  AND delivered = 1 
+                  AND purchase_date >= DATE_SUB(NOW(), INTERVAL 30 DAY) 
+                  ORDER BY purchase_date DESC 
+                  LIMIT 1";
+        $stmt = mysqli_prepare($link, $query);
+        mysqli_stmt_bind_param($stmt, "is", $userId, $item['name']);
+        mysqli_stmt_execute($stmt);
+        $activePrivilege = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+        
+        if ($activePrivilege) {
+            $purchaseDate = new DateTime($activePrivilege['purchase_date']);
+            $expireDate = clone $purchaseDate;
+            $expireDate->modify('+30 days');
+            $now = new DateTime();
+            $daysLeft = $now->diff($expireDate)->days;
+            
+            echo json_encode([
+                'success' => false, 
+                'error' => "Набор содержит привилегию которая уже активна! Осталось {$daysLeft} дн."
+            ]);
+            exit;
+        }
+    }
+    // Если в наборе нет привилегии - можно покупать сколько угодно раз (без ограничений)
 }
 
 // ========== ДОБАВЛЕНИЕ В КОРЗИНУ ==========
@@ -114,21 +147,12 @@ $cartRow = mysqli_fetch_assoc($cartResult);
 
 $alreadyInCart = false;
 
-if ($item['category'] === 'kit' || $item['category'] === 'privilege' || $item['category'] === 'cosmetic') {
-    // Для наборов, привилегий и косметики - всегда 1 штука
-    if ($cartRow) {
-        $alreadyInCart = true;
-        $query = "UPDATE shopping_cart SET quantity = 1 WHERE user_id = ? AND items_id = ?";
-    } else {
-        $query = "INSERT INTO shopping_cart (user_id, items_id, quantity) VALUES (?, ?, 1)";
-    }
+// Для всех типов товаров - всегда только 1 штука в корзине
+if ($cartRow) {
+    $alreadyInCart = true;
+    $query = "UPDATE shopping_cart SET quantity = 1 WHERE user_id = ? AND items_id = ?";
 } else {
-    // Обычные предметы - увеличиваем количество
-    if ($cartRow) {
-        $query = "UPDATE shopping_cart SET quantity = quantity + 1 WHERE user_id = ? AND items_id = ?";
-    } else {
-        $query = "INSERT INTO shopping_cart (user_id, items_id, quantity) VALUES (?, ?, 1)";
-    }
+    $query = "INSERT INTO shopping_cart (user_id, items_id, quantity) VALUES (?, ?, 1)";
 }
 
 $stmt = mysqli_prepare($link, $query);
